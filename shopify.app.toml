@@ -1,0 +1,36 @@
+# Learn more about configuring your app at https://shopify.dev/docs/apps/tools/cli/configuration
+
+client_id = "33459e37f652c9d20d7c35a5a39958cc"
+name = "product variant"
+handle = "product-variant-14"
+application_url = "https://forgotten-hawaii-aud-compete.trycloudflare.com"
+embedded = true
+
+[build]
+automatically_update_urls_on_dev = true
+include_config_on_deploy = true
+
+[webhooks]
+api_version = "2025-07"
+
+  [[webhooks.subscriptions]]
+  topics = [ "app/scopes_update" ]
+  uri = "/webhooks/app/scopes_update"
+
+  [[webhooks.subscriptions]]
+  topics = [ "app/uninstalled" ]
+  uri = "/webhooks/app/uninstalled"
+
+  [[webhooks.subscriptions]]
+  topics = [ "products/create" ]
+  uri = "/webhooks/products/create"
+
+[access_scopes]
+# Learn more at https://shopify.dev/docs/apps/tools/cli/configuration#access_scopes
+scopes = "write_products"
+
+[auth]
+redirect_urls = ["https://forgotten-hawaii-aud-compete.trycloudflare.com/auth/callback", "https://forgotten-hawaii-aud-compete.trycloudflare.com/auth/shopify/callback", "https://forgotten-hawaii-aud-compete.trycloudflare.com/api/auth/callback"]
+
+[pos]
+embedded = false
